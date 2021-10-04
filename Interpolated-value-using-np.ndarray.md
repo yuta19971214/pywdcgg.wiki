@@ -1,3 +1,5 @@
+I define the function as below.
+
 ```python
 def interpolate_value(dat,z,elev,lat,lon):
     """
@@ -127,4 +129,29 @@ def interpolate_value(dat,z,elev,lat,lon):
     else:
         val = zdat
     return val
+```
+Set up for using above function.
+(pygtool is [this OSS](https://github.com/earth06/pygtool3))
+
+```python
+# import library
+import pywdcgg
+import pygtool
+
+# set year and month
+yr = 2001
+mn = 1
+
+# set ch4 and z file
+dat = pygtool.read3d("ch4".format(str(yr)),count=mn)
+dat = dat.getarr(timestep=mn-1)
+z   = pygtool.read3d("z".format(str(yr)),count=mn)
+z   = z.getarr(timestep=mn-1)
+
+# read WDCGG file using pywdcgg
+rdat = pw.read_file("/mnt/dg1/nakata/WDCGG/ch4/data/site/MLO/monthly/ch4_mlo_surface-insitu_2_3001-9999_monthly.txt")
+ainfo = rdat.about_info()
+lat  = float(ainfo["latitude"])
+lon  = float(ainfo["longitude"])
+elev = float(ainfo["elevation"])
 ```
