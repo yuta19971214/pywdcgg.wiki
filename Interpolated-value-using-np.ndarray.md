@@ -154,4 +154,7 @@ ainfo = rdat.about_info()
 lat  = float(ainfo["latitude"])
 lon  = float(ainfo["longitude"])
 elev = float(ainfo["elevation"])
+
+# interpolated value
+interpolate_value(dat,z,elev,lat,lon)
 ```
