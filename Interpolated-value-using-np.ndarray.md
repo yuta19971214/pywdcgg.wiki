@@ -63,8 +63,10 @@ def interpolate_value(dat,z,elev,lat,lon):
         for ix in range(len(lt)-1):
             if lt[ix] > lat and lt[ix+1] < lat:
                 max_lat = lt[ix];min_lat = lt[ix+1]
-        if lt[ix+1]>lat:
-            max_lat = lt[ix];min_lat = lt[ix+1]
+        if lt[ix+1]>lat: # over max latitude
+            max_lat = lat
+            min_lat = lat
+            
 
         for i,j in enumerate(lng):
             if j == max_lon:
@@ -76,6 +78,9 @@ def interpolate_value(dat,z,elev,lat,lon):
                 mxlt = i 
             if j == min_lat:
                 mnlt = i 
+        if max_lat == min_lat:
+            mxlt = 63
+            mnlt = 63
         return max_lon,min_lon,max_lat,min_lat,mxln,mnln,mxlt,mnlt
 
     
@@ -84,10 +89,13 @@ def interpolate_value(dat,z,elev,lat,lon):
     mxlon_inx = xyLayer[4];mnlon_inx = xyLayer[5];mxlat_inx = xyLayer[6];mnlat_inx = xyLayer[7]
     Re=6.37*1e6
 
-    mxmn = np.pi * Re ** 2 * abs(mxlat - mnlat)/360
-    mxs  = np.pi * Re ** 2 * abs(mxlat - lat)/360
-    mns  = np.pi * Re ** 2 * abs(lat - mnlat)/360
-    q = mns/mxmn ; invq = mxs/mxmn
+    if mxlat != mnlat :
+        mxmn = np.pi * Re ** 2 * abs(mxlat - mnlat)/360
+        mxs  = np.pi * Re ** 2 * abs(mxlat - lat)/360
+        mns  = np.pi * Re ** 2 * abs(lat - mnlat)/360
+        q = mns/mxmn ; invq = mxs/mxmn
+    else:
+        q = 1;invq = 0
 
     Rp=Re*math.cos(math.radians(mxlat))
     mxmn = np.pi * Rp ** 2 * abs(mxlon - mnlon)/360
@@ -119,6 +127,7 @@ def interpolate_value(dat,z,elev,lat,lon):
     
     mndat = dat[hinx,mnlat_inx,mnlon_inx];m1ndat = dat[hinx,mnlat_inx,mxlon_inx]
     mn1dat = dat[hinx,mxlat_inx,mnlon_inx];m1n1dat = dat[hinx,mxlat_inx,mxlon_inx]
+
     zdat = invq * (invs * mndat + s * m1ndat) + q * (invp * mn1dat + p * m1n1dat)
     if hinx > 0:
         mndat = dat[hinx+1,mnlat_inx,mnlon_inx];m1ndat = dat[hinx+1,mnlat_inx,mxlon_inx]
