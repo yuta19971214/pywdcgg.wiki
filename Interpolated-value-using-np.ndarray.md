@@ -59,12 +59,12 @@ def interpolate_value(dat,z,elev,lat,lon):
 
         for ix in range(len(lng)-1):
             if lng[ix] < lon and lng[ix+1] > lon:
-                max_lon = lng[ix]
-                min_lon = lng[ix+1]
+                max_lon = lng[ix];min_lon = lng[ix+1]
         for ix in range(len(lt)-1):
             if lt[ix] > lat and lt[ix+1] < lat:
-                max_lat = lt[ix]
-                min_lat = lt[ix+1]
+                max_lat = lt[ix];min_lat = lt[ix+1]
+        if lt[ix+1]>lat:
+            max_lat = lt[ix];min_lat = lt[ix+1]
 
         for i,j in enumerate(lng):
             if j == max_lon:
