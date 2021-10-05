@@ -167,3 +167,7 @@ First define the point to be interpolated as ☆ and the four surrounding points
 <a href="https://www.codecogs.com/eqnedit.php?latex=f(m,n),&space;f(m&plus;1,n),&space;f(m,n&plus;1),f(m&plus;1,n&plus;1)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f(m,n),&space;f(m&plus;1,n),&space;f(m,n&plus;1),f(m&plus;1,n&plus;1)" title="f(m,n), f(m+1,n), f(m,n+1),f(m+1,n+1)" /></a>
 
 The endpoints between each point are defined as _**p**_, _**1-p**_, _**q**_, _**1-q**_, _**r**_, _**1-r**_.
+
+From the above, the point ☆ to be complemented can be obtained as
+
+**<a href="https://www.codecogs.com/eqnedit.php?latex=q((1-p)f(m,n&plus;1)&space;&plus;&space;pf(m&plus;1,n&plus;1))&space;&plus;&space;(1-q)({(1-s)f(m,n)&space;&plus;&space;sf(m&plus;1,n)})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?q((1-p)f(m,n&plus;1)&space;&plus;&space;pf(m&plus;1,n&plus;1))&space;&plus;&space;(1-q)({(1-s)f(m,n)&space;&plus;&space;sf(m&plus;1,n)})" title="q((1-p)f(m,n+1) + pf(m+1,n+1)) + (1-q)({(1-s)f(m,n) + sf(m+1,n)})" /></a>**
