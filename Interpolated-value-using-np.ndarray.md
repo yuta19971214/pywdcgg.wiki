@@ -161,3 +161,5 @@ interpolate_value(dat,z,elev,lat,lon)
 
 # algorithm
 ![image](https://user-images.githubusercontent.com/43740221/135955883-934850c2-fb73-45a3-abff-086be6fa20d1.png)
+
+First define the point to be interpolated as ☆ and the four surrounding points as <img src="https://latex.codecogs.com/gif.latex?\f(x)dx" />
