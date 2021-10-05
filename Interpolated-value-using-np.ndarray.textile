@@ -159,3 +159,4 @@ elev = float(ainfo["elevation"])
 interpolate_value(dat,z,elev,lat,lon)
 ```
 
+# algorithm
