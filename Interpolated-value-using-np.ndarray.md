@@ -163,4 +163,7 @@ interpolate_value(dat,z,elev,lat,lon)
 ![image](https://user-images.githubusercontent.com/43740221/135955883-934850c2-fb73-45a3-abff-086be6fa20d1.png)
 
 First define the point to be interpolated as ☆ and the four surrounding points as
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=f(m,n),&space;f(m&plus;1,n),&space;f(m,n&plus;1),f(m&plus;1,n&plus;1)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?f(m,n),&space;f(m&plus;1,n),&space;f(m,n&plus;1),f(m&plus;1,n&plus;1)" title="f(m,n), f(m+1,n), f(m,n+1),f(m+1,n+1)" /></a>
+
+The endpoints between each point are defined as _**p**_, _**1-p**_, _**q**_, _**1-q**_, _**r**_, _**1-r**_.
