@@ -183,4 +183,34 @@ From the above, the point ☆ to be complemented can be obtained as
 
 ※ If the latitude defined by xx,yy is exceeded, the maximum value is used
 
+### How do we get p, q, and r?
+
 ![image](https://user-images.githubusercontent.com/43740221/136345918-a1b86dbd-7d6f-4f36-871b-537f526ba4bd.png)
+
+First, consider p.
+
+p, i.e., the radius x at f(m,n),f(m+1,n), using the earth radius Re and the latitude θ
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=x&space;=&space;Re\cos(\theta)" target="_blank"><img src="https://latex.codecogs.com/png.latex?x&space;=&space;Re\cos(\theta)" title="x = Re\cos(\theta)" /></a>
+
+Therefore, the length **Lm+1,m** between f(m,n) and f(m+1,n) is
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=L_{m&plus;1,m}&space;=&space;\pi&space;x^2&space;(&space;\frac{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}}{360}&space;)" target="_blank"><img src="https://latex.codecogs.com/png.latex?L_{m&plus;1,m}&space;=&space;\pi&space;x^2&space;(&space;\frac{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}}{360}&space;)" title="L_{m+1,m} = \pi x^2 ( \frac{\theta_{m+1,n} - \theta_{m,n}}{360} )" /></a>
+
+In the same way, p and r are
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=p&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n}}{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}},q&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n&plus;1}}{\theta_{m&plus;1,n&plus;1}&space;-&space;\theta_{m,n&plus;1}}" target="_blank"><img src="https://latex.codecogs.com/png.latex?p&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n}}{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}},q&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n&plus;1}}{\theta_{m&plus;1,n&plus;1}&space;-&space;\theta_{m,n&plus;1}}" title="p = \frac{\theta_{obs} - \theta_{m,n}}{\theta_{m+1,n} - \theta_{m,n}},q = \frac{\theta_{obs} - \theta_{m,n+1}}{\theta_{m+1,n+1} - \theta_{m,n+1}}" /></a>
+
+Second, consider q.
+
+q, i.e., the radius x at f(m,n),f(m+1,n), using the earth radius Re and the latitude θ
+
+Using the earth's radius Re and latitude θobs, find the radius x.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=x&space;=&space;Re&space;sin(\theta)" target="_blank"><img src="https://latex.codecogs.com/png.latex?x&space;=&space;Re&space;sin(\theta)" title="x = Re sin(\theta)" /></a>
+
+Therefore, q is
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=q&space;=&space;\frac&space;{\theta_{obs}&space;-&space;\theta_{f_{m&plus;1,n}}}&space;{&space;\theta_{f_{m&plus;1,n&plus;1}}&space;-&space;\theta_{f_{m&plus;1,n}}&space;}" target="_blank"><img src="https://latex.codecogs.com/png.latex?q&space;=&space;\frac&space;{\theta_{obs}&space;-&space;\theta_{f_{m&plus;1,n}}}&space;{&space;\theta_{f_{m&plus;1,n&plus;1}}&space;-&space;\theta_{f_{m&plus;1,n}}&space;}" title="q = \frac {\theta_{obs} - \theta_{f_{m+1,n}}} { \theta_{f_{m+1,n+1}} - \theta_{f_{m+1,n}} }" /></a>
+
+
