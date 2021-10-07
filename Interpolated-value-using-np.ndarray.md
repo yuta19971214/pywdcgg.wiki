@@ -169,7 +169,7 @@ interpolate_value(dat,z,elev,lat,lon)
 ```
 
 # algorithm
-![image](https://user-images.githubusercontent.com/43740221/135955883-934850c2-fb73-45a3-abff-086be6fa20d1.png)
+![image](https://user-images.githubusercontent.com/43740221/136345966-342f7975-dd97-468e-836c-ce693c237694.png)
 
 First define the point to be interpolated as ☆ and the four surrounding points as
 
@@ -182,3 +182,5 @@ From the above, the point ☆ to be complemented can be obtained as
 **<a href="https://www.codecogs.com/eqnedit.php?latex=q((1-p)f(m,n&plus;1)&space;&plus;&space;pf(m&plus;1,n&plus;1))&space;&plus;&space;(1-q)({(1-s)f(m,n)&space;&plus;&space;sf(m&plus;1,n)})" target="_blank"><img src="https://latex.codecogs.com/gif.latex?q((1-p)f(m,n&plus;1)&space;&plus;&space;pf(m&plus;1,n&plus;1))&space;&plus;&space;(1-q)({(1-s)f(m,n)&space;&plus;&space;sf(m&plus;1,n)})" title="q((1-p)f(m,n+1) + pf(m+1,n+1)) + (1-q)({(1-s)f(m,n) + sf(m+1,n)})" /></a>**
 
 ※ If the latitude defined by xx,yy is exceeded, the maximum value is used
+
+![image](https://user-images.githubusercontent.com/43740221/136345918-a1b86dbd-7d6f-4f36-871b-537f526ba4bd.png)
