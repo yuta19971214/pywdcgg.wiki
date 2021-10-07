@@ -88,7 +88,7 @@ def interpolate_value(dat,z,elev,lat,lon):
     mxlon = xyLayer[0];mnlon = xyLayer[1];mxlat = xyLayer[2];mnlat = xyLayer[3]
     mxlon_inx = xyLayer[4];mnlon_inx = xyLayer[5];mxlat_inx = xyLayer[6];mnlat_inx = xyLayer[7]
     Re = 6.37*1e6
-    Rq = Re * math.cos(math.radians(lat))
+    Rq = Re * math.sin(math.radians(lat))
     if mxlat != mnlat :
         mxmn = np.pi * Rq ** 2 * abs(mxlat - mnlat)/360
         mxs  = np.pi * Rq ** 2 * abs(mxlat - lat)/360
