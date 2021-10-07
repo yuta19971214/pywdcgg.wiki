@@ -199,7 +199,7 @@ Therefore, the length **Lm+1,m** between f(m,n) and f(m+1,n) is
 
 In the same way, p and r are
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=p&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n}}{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}},q&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n&plus;1}}{\theta_{m&plus;1,n&plus;1}&space;-&space;\theta_{m,n&plus;1}}" target="_blank"><img src="https://latex.codecogs.com/png.latex?p&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n}}{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}},q&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n&plus;1}}{\theta_{m&plus;1,n&plus;1}&space;-&space;\theta_{m,n&plus;1}}" title="p = \frac{\theta_{obs} - \theta_{m,n}}{\theta_{m+1,n} - \theta_{m,n}},q = \frac{\theta_{obs} - \theta_{m,n+1}}{\theta_{m+1,n+1} - \theta_{m,n+1}}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=p&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n}}{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}},s&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n&plus;1}}{\theta_{m&plus;1,n&plus;1}&space;-&space;\theta_{m,n&plus;1}}" target="_blank"><img src="https://latex.codecogs.com/png.latex?p&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n}}{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}},s&space;=&space;\frac{\theta_{obs}&space;-&space;\theta_{m,n&plus;1}}{\theta_{m&plus;1,n&plus;1}&space;-&space;\theta_{m,n&plus;1}}" title="p = \frac{\theta_{obs} - \theta_{m,n}}{\theta_{m+1,n} - \theta_{m,n}},s = \frac{\theta_{obs} - \theta_{m,n+1}}{\theta_{m+1,n+1} - \theta_{m,n+1}}" /></a>
 
 Second, consider q.
 
