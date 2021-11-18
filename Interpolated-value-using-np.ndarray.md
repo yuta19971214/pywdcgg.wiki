@@ -3,8 +3,8 @@ I define the function as below.
 ```python
 def interpolate_value(dat,z,elev,lat,lon):
     """
-    interpolate value 
-    
+    interpolate value
+
     Parameters
     ----------
     dat : np.ndarray
@@ -13,11 +13,11 @@ def interpolate_value(dat,z,elev,lat,lon):
         height (example : 36x64x128)
     elev : float
         elevation
-    lat : float 
+    lat : float
         latitude
     longtitude
         longtitude
-        
+
     Returns
     ----------
     val : float
@@ -30,9 +30,9 @@ def interpolate_value(dat,z,elev,lat,lon):
         Parameter
         ---------
         lon : float
-            longititude
+            observation longititude
         lat : float
-            latitude
+            observation latitude
 
         Returns
         ----------
@@ -53,91 +53,135 @@ def interpolate_value(dat,z,elev,lat,lon):
         7. mnlt : int
             min latitude index
         """
-        grid=pygtool.readgrid();xx,yy=grid.getmesh(cyclic=True)
-        lng = xx[0,:] - 180
+        grid=pygtool.readgrid()
+        xx,yy=grid.getmesh()
+        lng = xx[0,:]# 0 ~ 360
         lt = yy[:,0]
 
         for ix in range(len(lng)-1):
             if lng[ix] < lon and lng[ix+1] > lon:
-                max_lon = lng[ix];min_lon = lng[ix+1]
+                max_lon = lng[ix]
+                min_lon = lng[ix+1]
         for ix in range(len(lt)-1):
             if lt[ix] > lat and lt[ix+1] < lat:
-                max_lat = lt[ix];min_lat = lt[ix+1]
+                max_lat = lt[ix]
+                min_lat = lt[ix+1]
         if lt[ix+1]>lat: # over max latitude
             max_lat = lat
             min_lat = lat
-            
+
 
         for i,j in enumerate(lng):
             if j == max_lon:
-                mxln = i 
+                mxln = i
             if j == min_lon:
-                mnln = i 
+                mnln = i
         for i,j in enumerate(lt):
             if j == max_lat:
-                mxlt = i 
+                mxlt = i
             if j == min_lat:
-                mnlt = i 
+                mnlt = i
         if max_lat == min_lat:
             mxlt = 63
             mnlt = 63
         return max_lon,min_lon,max_lat,min_lat,mxln,mnln,mxlt,mnlt
+    # init check
+    test_lat = abs(lat)
+    if not 0 <= test_lat <= 90:
+        raise Exception("your lat is wrong. you can use only -90° ~ 90°")
 
-    
+    test_long = abs(lon)
+    if not 0 <= test_long <= 180:
+        raise Exception("your long is wrong. you can use only -180° ~ 180°")
+
+    if lon < 0: # if long < 0, replace long
+        lon = 360 + lon
+
     xyLayer = xylayer(lon,lat)
-    mxlon = xyLayer[0];mnlon = xyLayer[1];mxlat = xyLayer[2];mnlat = xyLayer[3]
-    mxlon_inx = xyLayer[4];mnlon_inx = xyLayer[5];mxlat_inx = xyLayer[6];mnlat_inx = xyLayer[7]
+
+    mxlon = xyLayer[0]
+    mnlon = xyLayer[1]
+    mxlat = xyLayer[2]
+    mnlat = xyLayer[3]
+
+    mxlon_inx = xyLayer[4]
+    mnlon_inx = xyLayer[5]
+    mxlat_inx = xyLayer[6]
+    mnlat_inx = xyLayer[7]
+
     Re = 6.37*1e6
     Rq = Re * math.sin(math.radians(lat))
     if mxlat != mnlat :
-        mxmn = np.pi * Rq ** 2 * abs(mxlat - mnlat)/360
-        mxs  = np.pi * Rq ** 2 * abs(mxlat - lat)/360
-        mns  = np.pi * Rq ** 2 * abs(lat - mnlat)/360
-        q = mns/mxmn ; invq = mxs/mxmn
+        mxmn = np.pi * Rq * 2 * abs(mxlat - mnlat)/360 #mxmn = np.pi * Rq ** 2 * abs(mxlat - mnlat)/360
+        mxs  = np.pi * Rq * 2 * abs(mxlat - lat)/360 #mxs  = np.pi * Rq ** 2 * abs(mxlat - lat)/360
+        mns  = np.pi * Rq * 2 * abs(lat - mnlat)/360 #mns  = np.pi * Rq ** 2 * abs(lat - mnlat)/360
+
+        q = mns/mxmn
+        invq = mxs/mxmn
     else:
-        q = 1;invq = 0
+        q = 1
+        invq = 0
 
     Rp=Re*math.cos(math.radians(mxlat))
-    mxmn = np.pi * Rp ** 2 * abs(mxlon - mnlon)/360
-    mxs  = np.pi * Rp ** 2 * abs(mxlon - lon)/360
-    mns  = np.pi * Rp ** 2 * abs(lon - mnlon)/360
-    p = mns/mxmn ; invp = mxs/mxmn
+    mxmn = np.pi * Rp * 2 * abs(mxlon - mnlon)/360 #mxmn = np.pi * Rp ** 2 * abs(mxlon - mnlon)/360
+    mxs  = np.pi * Rp * 2 * abs(mxlon - lon)/360 #mxs  = np.pi * Rp ** 2 * abs(mxlon - lon)/360
+    mns  = np.pi * Rp * 2 * abs(lon - mnlon)/360 #mns  = np.pi * Rp ** 2 * abs(lon - mnlon)/360
+
+    p = mns/mxmn
+    invp = mxs/mxmn
 
     Rs=Re*math.cos(math.radians(mnlat))
-    mxmn = np.pi * Rs ** 2 * abs(mxlon - mnlon)/360
-    mxs  = np.pi * Rs ** 2 * abs(mxlon - lon)/360
-    mns  = np.pi * Rs ** 2 * abs(lon - mnlon)/360
-    s = mns/mxmn ; invs = mxs/mxmn
-    
+    mxmn = np.pi * Rs * 2 * abs(mxlon - mnlon)/360 #mxmn = np.pi * Rs ** 2 * abs(mxlon - mnlon)/360
+    mxs  = np.pi * Rs * 2 * abs(mxlon - lon)/360 #mxs  = np.pi * Rs ** 2 * abs(mxlon - lon)/360
+    mns  = np.pi * Rs * 2 * abs(lon - mnlon)/360 #mns  = np.pi * Rs ** 2 * abs(lon - mnlon)/360
+
+    s = mns/mxmn
+    invs = mxs/mxmn
+
     for hinx in range(35):
-        m_n_z   = z[hinx,mnlat_inx,mnlon_inx];m1_n_z  = z[hinx,mnlat_inx,mxlon_inx]
-        m_n1_z  = z[hinx,mxlat_inx,mnlon_inx];m1_n1_z = z[hinx,mxlat_inx,mxlon_inx]
+        m_n_z   = z[hinx,mnlat_inx,mnlon_inx]
+        m1_n_z  = z[hinx,mnlat_inx,mxlon_inx]
+        m_n1_z  = z[hinx,mxlat_inx,mnlon_inx]
+        m1_n1_z = z[hinx,mxlat_inx,mxlon_inx]
+
         height = invq * (invs * m_n_z + s * m1_n_z) + q * (invp * m_n1_z + p * m1_n1_z)
 
-        m_n_z_p1   = z[hinx+1,mnlat_inx,mnlon_inx];m1_n_z_p1  = z[hinx+1,mnlat_inx,mxlon_inx]
-        m_n1_z_p1  = z[hinx+1,mxlat_inx,mnlon_inx];m1_n1_z_p1 = z[hinx+1,mxlat_inx,mxlon_inx]    
-        height_p1 = invq * (invs * m_n_z_p1 + s * m1_n_z_p1) + q * (invp * m_n1_z_p1 + p * m1_n1_z_p1)
+        m_n_z_p1   = z[hinx+1,mnlat_inx,mnlon_inx]
+        m1_n_z_p1  = z[hinx+1,mnlat_inx,mxlon_inx]
+        m_n1_z_p1  = z[hinx+1,mxlat_inx,mnlon_inx]
+        m1_n1_z_p1 = z[hinx+1,mxlat_inx,mxlon_inx]
 
-        if height > elev:
+        height_p1 = invq * (invs * m_n_z_p1 + s * m1_n_z_p1) + q * (invp * m_n1_z_p1 + p * m1_n1_z_p1)
+        if hinx == 0 and height > elev: #if init height (z=0) is under elev -> break
             break
         if height < elev and  height_p1 > elev:
             break
 
-    mxmnz = height_p1 - height;mxz = height_p1 - elev;mnz = elev - height
-    
-    mndat = dat[hinx,mnlat_inx,mnlon_inx];m1ndat = dat[hinx,mnlat_inx,mxlon_inx]
-    mn1dat = dat[hinx,mxlat_inx,mnlon_inx];m1n1dat = dat[hinx,mxlat_inx,mxlon_inx]
+    mxmnz = height_p1 - height
+    mxz = height_p1 - elev
+    mnz = elev - height
+
+    mndat = dat[hinx,mnlat_inx,mnlon_inx]
+    m1ndat = dat[hinx,mnlat_inx,mxlon_inx]
+    mn1dat = dat[hinx,mxlat_inx,mnlon_inx]
+    m1n1dat = dat[hinx,mxlat_inx,mxlon_inx]
 
     zdat = invq * (invs * mndat + s * m1ndat) + q * (invp * mn1dat + p * m1n1dat)
+
     if hinx > 0:
-        mndat = dat[hinx+1,mnlat_inx,mnlon_inx];m1ndat = dat[hinx+1,mnlat_inx,mxlon_inx]
-        mn1dat = dat[hinx+1,mxlat_inx,mnlon_inx];m1n1dat = dat[hinx+1,mxlat_inx,mxlon_inx]
-        z1dat = invq * (invs * mndat + s * m1ndat) + q * (invp * mn1dat + p * m1n1dat) 
+        mndat = dat[hinx+1,mnlat_inx,mnlon_inx]
+        m1ndat = dat[hinx+1,mnlat_inx,mxlon_inx]
+        mn1dat = dat[hinx+1,mxlat_inx,mnlon_inx]
+        m1n1dat = dat[hinx+1,mxlat_inx,mxlon_inx]
+
+        z1dat = invq * (invs * mndat + s * m1ndat) + q * (invp * mn1dat + p * m1n1dat)
 
         val = zdat * (mxz/mxmnz) + z1dat * (mnz/mxmnz)
     else:
         val = zdat
+        print("z-index is under 0")
     return val
+
 ```
 Set up for using above function.
 (pygtool is [this OSS](https://github.com/earth06/pygtool3))
