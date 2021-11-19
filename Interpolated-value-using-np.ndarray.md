@@ -239,7 +239,7 @@ p, i.e., the radius x at f(m,n),f(m+1,n), using the earth radius Re and the lati
 
 Therefore, the length **Lm+1,m** between f(m,n) and f(m+1,n) is
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=L_{m&plus;1,m}&space;=&space;\pi&space;x^2&space;(&space;\frac{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}}{360}&space;)" target="_blank"><img src="https://latex.codecogs.com/png.latex?L_{m&plus;1,m}&space;=&space;\pi&space;x^2&space;(&space;\frac{\theta_{m&plus;1,n}&space;-&space;\theta_{m,n}}{360}&space;)" title="L_{m+1,m} = \pi x^2 ( \frac{\theta_{m+1,n} - \theta_{m,n}}{360} )" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=L_(m&plus;1,m)&space;=&space;2&space;\pi&space;x&space;\frac{\theta_{m&plus;1,n}-\theta_{m,n}}{360}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?L_(m&plus;1,m)&space;=&space;2&space;\pi&space;x&space;\frac{\theta_{m&plus;1,n}-\theta_{m,n}}{360}" title="L_(m+1,m) = 2 \pi x \frac{\theta_{m+1,n}-\theta_{m,n}}{360}" /></a>
 
 In the same way, p and r are
 
